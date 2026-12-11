@@ -75,3 +75,9 @@ class RankedSet(MutableSet[_T], Sequence[_T]):
         maximum: _T | None = None,
         inclusive: Iterable[bool] = (True, True),
     ) -> int: ...
+    def rank_bounds(
+        self,
+        minimum: _T | None = None,
+        maximum: _T | None = None,
+        inclusive: Iterable[bool] = (True, True),
+    ) -> tuple[int, int]: ...

@@ -162,6 +162,7 @@ class RankedDict(dict):
         self.index = _list.index
         self.irange = _list.irange
         self.count_range = _list.count_range
+        self.rank_bounds = _list.rank_bounds
         self.islice = _list.islice
         self._reset = _list._reset
 

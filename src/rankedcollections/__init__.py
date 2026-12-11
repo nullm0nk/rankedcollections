@@ -50,10 +50,22 @@ __all__ = [
     'RankedItemsView',
     'RankedValuesView',
     'RankedSet',
+    'is_keyed',
 ]
 
 __title__ = 'rankedcollections'
-__version__ = '0.1.0'
+__version__ = '0.2.0'
 __author__ = 'Grant Jenks'
 __license__ = 'Apache 2.0'
 __copyright__ = '2014-2024, Grant Jenks'
+
+
+def is_keyed(collection):
+    """Return whether a ranked collection uses an ordering key.
+
+    In typed code, a true result exposes the collection's key-only methods
+    while preserving the types of its elements, mapping keys, and values.
+    """
+    if isinstance(collection, RankedList) and not isinstance(collection, RankedKeyList):
+        return False
+    return collection.key is not None

@@ -8,6 +8,7 @@ from rankedcollections import (
     RankedList,
     RankedSet,
     RankedValuesView,
+    is_keyed,
 )
 
 
@@ -50,3 +51,24 @@ assert_type(mapping.values()[:], list[int])
 assert_type(RankedDict.fromkeys([2, 1]), RankedDict[int, None])
 empty = RankedDict[int, str]()
 assert_type(empty, RankedDict[int, str])
+
+
+assert_type(numbers.rank_bounds(1, 3), tuple[int, int])
+assert_type(unique.rank_bounds('a', 'z'), tuple[int, int])
+assert_type(mapping.rank_bounds('a', 'z'), tuple[int, int])
+
+if is_keyed(unique):
+    assert_type(unique.count_key_range(1, 3), int)
+    assert_type(next(unique.irange_key(1, 3)), str)
+    assert_type(unique.bisect_key(2), int)
+    assert_type(unique[0], str)
+
+if is_keyed(mapping):
+    assert_type(mapping.count_key_range(1, 3), int)
+    assert_type(next(mapping.irange_key(1, 3)), str)
+    assert_type(mapping['aa'], int)
+    assert_type(mapping.key('aa'), object)
+
+if is_keyed(dynamic):
+    assert_type(dynamic, RankedKeyList[Record])
+    assert_type(dynamic.count_key_range(1, 4), int)

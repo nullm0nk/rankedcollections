@@ -29,7 +29,7 @@ from reprlib import recursive_repr
 from textwrap import dedent
 
 
-def _count_range(
+def _rank_bounds(
     collection, minimum, maximum, inclusive, bisect_left, bisect_right, key=None
 ):
     try:
@@ -49,7 +49,9 @@ def _count_range(
     upper_bisect = bisect_right if include_maximum else bisect_left
     start = 0 if minimum is None else lower_bisect(minimum)
     stop = len(collection) if maximum is None else upper_bisect(maximum)
-    return max(0, stop - start)
+    if stop < start:
+        stop = start
+    return start, stop
 
 
 class RankedList(MutableSequence):
@@ -1024,10 +1026,21 @@ class RankedList(MutableSequence):
         entries raises ValueError. A non-iterable or non-boolean entry
         raises TypeError.
 
-        The count uses up to two bisections and their rank lookups. The
-        first rank lookup may build the index over the existing blocks.
+        See :meth:`rank_bounds` for the cost of locating the endpoints.
         """
-        return _count_range(
+        start, stop = self.rank_bounds(minimum, maximum, inclusive)
+        return stop - start
+
+    def rank_bounds(self, minimum=None, maximum=None, inclusive=(True, True)):
+        """Return the start and exclusive stop indices for a range.
+
+        Bounds and inclusivity follow :meth:`count_range`. With no matches,
+        both indices are the lower boundary's insertion position.
+
+        Locating the endpoints uses up to two bisections and their rank
+        lookups. A lookup may first build the index over existing blocks.
+        """
+        return _rank_bounds(
             self, minimum, maximum, inclusive, self.bisect_left, self.bisect_right
         )
 
@@ -2046,12 +2059,12 @@ class RankedKeyList(RankedList):
             del _maxes[pos]
             del _index[:]
 
-    def count_range(self, minimum=None, maximum=None, inclusive=(True, True)):
-        """Count elements between bounds transformed by the ordering key.
+    def rank_bounds(self, minimum=None, maximum=None, inclusive=(True, True)):
+        """Locate range endpoints after applying the ordering key to bounds.
 
-        See :meth:`RankedList.count_range` for endpoint rules.
+        See :meth:`RankedList.rank_bounds` for endpoint rules and cost.
         """
-        return _count_range(
+        return _rank_bounds(
             self,
             minimum,
             maximum,
@@ -2066,7 +2079,7 @@ class RankedKeyList(RankedList):
 
         See :meth:`RankedList.count_range` for endpoint rules and cost.
         """
-        return _count_range(
+        start, stop = _rank_bounds(
             self,
             minimum,
             maximum,
@@ -2074,6 +2087,7 @@ class RankedKeyList(RankedList):
             self.bisect_key_left,
             self.bisect_key_right,
         )
+        return stop - start
 
     def irange(self, minimum=None, maximum=None, inclusive=(True, True), reverse=False):
         """Create an iterator of values between `minimum` and `maximum`.

@@ -419,3 +419,38 @@ release requirements. macOS verification remains pending. Existing tags
 point to the workflow at their tagged commit, so a rerun on the old tag will
 still attempt macOS. Tag replacement and publication require separate
 authorization.
+
+### 0.2.0 candidate
+
+Added `rank_bounds()` on lists, keyed lists, sets, and mappings. It returns
+the half-open slice for the current ordering and shares its bisect and
+rank lookups with `count_range()`. Added `is_keyed()`, with guarded stubs
+that expose the existing key-only methods while retaining the collection's
+element or mapping types. Runtime classes and dependencies are unchanged.
+The package version is 0.2.0. The installation command correction and
+release notes are included in this candidate.
+
+Verified 413 tests and doctests plus the separately collected inherited
+benchmark doctest on Linux CPython 3.11.9, 3.12.16, 3.13.18, 3.14.10, and
+3.15.2. Ruff, Sphinx with warnings as errors, and the type runner passed,
+including 11 expected negative diagnostics and four stub modules. Built
+from a clean stage and checked the wheel rebuilt by `python -m build` from
+the sdist. Strict Twine and the archive license, metadata, and stubs
+inspection passed. In a clean environment outside the checkout the
+installed wheel passed eight smoke cases and the type runner.
+
+The candidate artifacts are
+`dist/rc-0.2.0/rankedcollections-0.2.0-py3-none-any.whl` and
+`dist/rc-0.2.0/rankedcollections-0.2.0.tar.gz`.
+
+Paired local timings compared the previous code with the final candidate
+on Linux CPython 3.13.18. The unkeyed list count took 10.03 ms versus 9.17 ms
+per batch of 4,000 queries, about 0.21 µs more per query. Other measured
+count and construction medians were within 4.1%. Raw paired samples are in
+`dist/benchmark-evidence/0.2.0-range.json`. The comparison script used for
+this run is `/tmp/ranked-02-timing.py`, with the previous package snapshot
+path recorded in `/tmp/ranked-02-baseline-path`.
+
+The hosted CI run and publishing for 0.2.0 are pending. After the candidate
+commit reaches `main` and passes CI, pushing `v0.2.0` starts the existing
+Trusted Publishing workflow.

@@ -4,7 +4,7 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from rankedcollections import RankedDict, RankedKeyList, RankedList, RankedSet
+from rankedcollections import RankedDict, RankedKeyList, RankedList, RankedSet, is_keyed
 
 
 def reverse_bucket(value):
@@ -50,7 +50,18 @@ def test_range_count_models(factory, values, minimum, maximum):
             for value in reference
         )
         assert ranked.count_range(minimum, maximum, bounds) == expected
-        assert sum(1 for _ in ranked.irange(minimum, maximum, bounds)) == expected
+        start, stop = ranked.rank_bounds(minimum, maximum, bounds)
+        assert 0 <= start <= stop <= len(ranked)
+        assert start == sum(
+            lower is not None
+            and (key(value) < lower or (not include_minimum and key(value) == lower))
+            for value in reference
+        )
+        assert stop - start == expected
+        assert list(ranked.islice(start, stop)) == list(
+            ranked.irange(minimum, maximum, bounds)
+        )
+        assert is_keyed(ranked) == (ranked.key is not None)
         if ranked.key is None:
             assert not hasattr(ranked, 'count_key_range')
         else:
@@ -72,6 +83,8 @@ def test_invalid_inclusivity(factory, inclusive, error):
     ranked = factory([])
     with pytest.raises(error, match='inclusive'):
         ranked.count_range(inclusive=inclusive)
+    with pytest.raises(error, match='inclusive'):
+        ranked.rank_bounds(inclusive=inclusive)
     if ranked.key is not None:
         with pytest.raises(error, match='inclusive'):
             ranked.count_key_range(inclusive=inclusive)
@@ -92,6 +105,9 @@ def test_count_never_traverses_matches():
     assert ranked.count_range(2_000, 18_000) == 16_001
     assert ranked.count_range(18_000, 2_000) == 0
     assert ranked.count_range() == 20_000
+    assert ranked.rank_bounds(2_000, 18_000) == (2_000, 18_001)
+    assert ranked.rank_bounds(18_000, 2_000) == (18_000, 18_000)
+    assert ranked.rank_bounds() == (0, 20_000)
 
 
 def test_open_bounds_never_call_key():
@@ -153,4 +169,15 @@ def test_mutation_model(factory, steps):
         assert ranked.count_range(value, value) == sum(
             key(x) == key(value) for x in model
         )
+        start, stop = ranked.rank_bounds(value, value)
+        assert ordered[start:stop] == [x for x in ordered if key(x) == key(value)]
         ranked._check()
+
+
+def test_is_keyed_distinguishes_a_keyed_list_from_a_custom_key_property():
+    class KeyPropertyList(RankedList):
+        key = staticmethod(abs)
+
+    assert is_keyed(RankedList(key=abs))
+    assert is_keyed(RankedKeyList())
+    assert not is_keyed(KeyPropertyList())

@@ -78,4 +78,4 @@ RankedValuesView
 
    .. automethod:: __getitem__
 
-See :doc:`ranges` for range-count methods and keyed forwarding.
+See :doc:`ranges` for range counts, rank boundaries, and keyed forwarding.

@@ -23,6 +23,7 @@ RankedList
    .. automethod:: index
    .. automethod:: irange
    .. automethod:: count_range
+   .. automethod:: rank_bounds
    .. automethod:: islice
    .. automethod:: __iter__
    .. automethod:: __reversed__

@@ -36,6 +36,8 @@ counts matches between two bounds.
 [12, 18, 27]
 >>> scores.count_range(18, 30)
 3
+>>> scores.rank_bounds(18, 30)
+(1, 4)
 
 ```
 

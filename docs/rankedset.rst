@@ -35,4 +35,4 @@ RankedSet
    .. automethod:: __repr__
    .. automethod:: _check
 
-See :doc:`ranges` for range-count methods and keyed forwarding.
+See :doc:`ranges` for range counts, rank boundaries, and keyed forwarding.

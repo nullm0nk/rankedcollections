@@ -123,6 +123,12 @@ class RankedDict(dict[_K, _V]):
         maximum: _K | None = None,
         inclusive: Iterable[bool] = (True, True),
     ) -> int: ...
+    def rank_bounds(
+        self,
+        minimum: _K | None = None,
+        maximum: _K | None = None,
+        inclusive: Iterable[bool] = (True, True),
+    ) -> tuple[int, int]: ...
 
 class RankedKeysView(KeysView[_K], Sequence[_K]):
     def __init__(self, mapping: RankedDict[_K, _V]) -> None: ...

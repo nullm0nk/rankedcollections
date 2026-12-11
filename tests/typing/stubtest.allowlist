@@ -5,6 +5,7 @@ rankedcollections.rankeddict.RankedDict.count_range
 rankedcollections.rankeddict.RankedDict.index
 rankedcollections.rankeddict.RankedDict.irange
 rankedcollections.rankeddict.RankedDict.islice
+rankedcollections.rankeddict.RankedDict.rank_bounds
 rankedcollections.rankedset.RankedSet.bisect_left
 rankedcollections.rankedset.RankedSet.bisect_right
 rankedcollections.rankedset.RankedSet.count_range
@@ -14,3 +15,4 @@ rankedcollections.rankedset.RankedSet.isdisjoint
 rankedcollections.rankedset.RankedSet.islice
 rankedcollections.rankedset.RankedSet.issubset
 rankedcollections.rankedset.RankedSet.issuperset
+rankedcollections.rankedset.RankedSet.rank_bounds

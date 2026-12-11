@@ -21,9 +21,20 @@ type. The generic parameter tracks the stored type, so key bounds use
 use the stored type in the stubs. The runtime also allows values of other
 types when comparisons or the ordering function accept them.
 
-Key-only methods on sets and mappings are installed per instance. Their
-general stubs do not advertise those methods. Use a checked attribute lookup
-or a local structural protocol if typed code needs to use one of them.
+Key-only methods on sets and mappings are installed per instance. Use
+``is_keyed`` to check for an ordering key and narrow the type in that branch.
+The narrowed type retains the collection's normal methods and element types
+and exposes ``bisect_key_*``, ``irange_key``, and ``count_key_range``.
+
+    >>> from rankedcollections import is_keyed
+    >>> labels = RankedSet(["queued", "running", "done"], key=len)
+    >>> if is_keyed(labels):
+    ...     print(labels.count_key_range(4, 6))
+    2
+
+``is_keyed`` also narrows a ``RankedList`` to ``RankedKeyList`` when it
+returns true. Its result reflects the instance at the time of the check.
+
 Runtime constructors also support mapping-like inputs to ``RankedDict`` and
 combinations of positional data and keyword items. Static overloads describe
 common forms and restrict keyword items to string-keyed dictionaries.

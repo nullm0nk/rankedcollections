@@ -14,3 +14,4 @@ mapping['a'] = 'x'  # E: index
 mapping[1] = 3  # E: assignment
 mapping.count_range('x', 'y')  # E: arg-type arg-type
 mapping.irange_key(1, 2)  # E: attr-defined
+numbers.rank_bounds('x')  # E: arg-type

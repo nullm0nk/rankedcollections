@@ -408,3 +408,14 @@ wheel description metadata, and both distribution archives with strict
 Twine checks. The package still installs from the checkout while unpublished.
 Branch pushes continue to run CI, including README doctests and package
 validation. Publishing still requires a matching version tag.
+
+### Hosted macOS runner removal
+
+The first release run for the unpublished `v0.1.0` tag was blocked by GitHub
+hosted macOS runner allocation, before any macOS test steps ran. At the
+owner's request, removed the hosted macOS job from integration and release CI.
+The Linux Python matrix, packaging checks, and Windows smoke job remain
+release requirements. macOS verification remains pending. Existing tags
+point to the workflow at their tagged commit, so a rerun on the old tag will
+still attempt macOS. Tag replacement and publication require separate
+authorization.

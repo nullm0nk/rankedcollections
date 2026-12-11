@@ -28,6 +28,7 @@ Publishing a release
 --------------------
 
 GitHub Actions runs integration checks on branch pushes and pull requests.
+The checks cover CPython 3.11–3.15 on Linux and a Windows smoke test.
 The release workflow runs those same checks when a version tag such as
 ``v0.1.0`` is pushed. It requires the tagged commit to be on ``main`` and
 the tag to match the package version. It passes the checked wheel and sdist

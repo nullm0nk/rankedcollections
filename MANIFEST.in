@@ -1,5 +1,5 @@
 # Modified for Ranked Collections.
-include README.rst LICENSE LICENSE.upstream NOTICE UPSTREAM.md CHANGELOG.md SECURITY.md
+include README.md LICENSE LICENSE.upstream NOTICE UPSTREAM.md CHANGELOG.md SECURITY.md
 recursive-include docs *.rst *.py
 recursive-include tests *.py *.txt *.allowlist
 recursive-include benchmarks *.py

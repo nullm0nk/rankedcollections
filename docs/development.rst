@@ -6,7 +6,7 @@ Development
 From the project root, use an isolated virtual environment and run::
 
     python -m pip install -e '.[dev]'
-    python -m pytest tests src/rankedcollections docs README.rst
+    python -m pytest tests src/rankedcollections docs README.md
     python -m pytest --doctest-modules tests/benchmark_splits_fill.py
     python -m ruff check src tests
     python -m ruff format --check src tests

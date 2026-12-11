@@ -397,3 +397,14 @@ The checked distributions pass from the build job to an isolated publish
 job with GitHub OIDC permission. Ordinary pushes and pull requests run
 the integration checks. The release workflow still needs its first hosted
 run after the owner authorizes pushing the commit and release tag.
+
+### Markdown README
+
+`README.md` now serves GitHub and the PyPI package description. The current
+doctest command ends with `README.md` in place of `README.rst`. The development
+extra includes the Markdown renderer used by Twine. Verified 412 tests,
+Sphinx with warnings treated as errors, actionlint, the Markdown renderer,
+wheel description metadata, and both distribution archives with strict
+Twine checks. The package still installs from the checkout while unpublished.
+Branch pushes continue to run CI, including README doctests and package
+validation. Publishing still requires a matching version tag.

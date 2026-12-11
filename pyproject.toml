@@ -8,7 +8,7 @@ build-backend = "setuptools.build_meta"
 name = "rankedcollections"
 description = "Pure-Python sorted lists, sets and mappings with rank and range queries"
 authors = [{name = "Grant Jenks"}]
-readme = "README.rst"
+readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"
 license-files = ["LICENSE", "LICENSE.upstream", "NOTICE"]
@@ -29,6 +29,7 @@ dev = [
     "mypy>=1.16",
     "build>=1.2",
     "twine>=6",
+    "readme-renderer[md]>=44",
     "sphinx>=8",
 ]
 
@@ -46,6 +47,7 @@ testpaths = ["tests", "src/rankedcollections", "docs"]
 addopts = [
     "--doctest-modules",
     "--doctest-glob=*.rst",
+    "--doctest-glob=README.md",
     "--ignore-glob=tests/benchmark*.py",
     "--ignore=tests/typing",
     "--ignore=docs/archive",

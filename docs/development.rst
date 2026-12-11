@@ -23,3 +23,21 @@ with the exact upstream snapshot on the same interpreter.
 
 See ``SECURITY.md`` for private reporting. Review upstream change history and
 advisories before each release and once per quarter afterward.
+
+Publishing a release
+--------------------
+
+GitHub Actions runs integration checks on branch pushes and pull requests.
+The release workflow runs those same checks when a version tag such as
+``v0.1.0`` is pushed. It requires the tagged commit to be on ``main`` and
+the tag to match the package version. It passes the checked wheel and sdist
+to the publishing job, which uses the ``pypi`` environment.
+
+Configure a PyPI Trusted Publisher for the repository with workflow
+``release.yml`` and environment ``pypi``. For a first release, use a pending
+publisher. Add a tag rule for ``v*`` to the GitHub environment. The publish
+job authenticates through GitHub OIDC.
+
+After the workflow and release commit are on GitHub and their branch
+checks pass, an authorized version-tag push starts publication. Review
+the result in the release workflow run and verify the files on PyPI.

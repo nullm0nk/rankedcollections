@@ -386,3 +386,14 @@ are local measurements of those workloads.
 The owner subsequently authorized a local release-candidate commit and made
 local commits the default for verified changes. Tags, remote changes,
 deployment, registry setup and publication require separate authorization.
+
+### Trusted Publishing workflow
+
+The owner completed the pending PyPI setup for `nullm0nk/rankedcollections`
+with workflow `release.yml` and environment `pypi`. Added the local
+tag-triggered workflow and enabled reuse of the existing integration matrix.
+The release verifies tag/version equality and that the tag is on `main`.
+The checked distributions pass from the build job to an isolated publish
+job with GitHub OIDC permission. Ordinary pushes and pull requests run
+the integration checks. The release workflow still needs its first hosted
+run after the owner authorizes pushing the commit and release tag.

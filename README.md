@@ -22,7 +22,7 @@ requires Python 3.11 or later, and has zero runtime dependencies.
 Install from PyPI:
 
 ```sh
-python -m pip install rankedcollections
+pip install rankedcollections
 ```
 
 A `RankedList` keeps duplicates, makes slices available in sorted order, and

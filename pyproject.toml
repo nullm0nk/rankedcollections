@@ -1,0 +1,69 @@
+# Modified for Ranked Collections.
+
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rankedcollections"
+description = "Pure-Python sorted lists, sets and mappings with rank and range queries"
+authors = [{name = "Grant Jenks"}]
+readme = "README.rst"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "LICENSE.upstream", "NOTICE"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3 :: Only",
+    "Typing :: Typed",
+]
+dependencies = []
+dynamic = ["version"]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.4",
+    "hypothesis>=6",
+    "ruff>=0.11",
+    "mypy>=1.16",
+    "build>=1.2",
+    "twine>=6",
+    "sphinx>=8",
+]
+
+[tool.setuptools.dynamic]
+version = {attr = "rankedcollections.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+rankedcollections = ["*.pyi", "py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "src/rankedcollections", "docs"]
+addopts = [
+    "--doctest-modules",
+    "--doctest-glob=*.rst",
+    "--ignore-glob=tests/benchmark*.py",
+    "--ignore=tests/typing",
+    "--ignore=docs/archive",
+    "--ignore=docs/conf.py",
+]
+python_files = ["test_*.py", "issue_147.py"]
+
+[tool.ruff]
+target-version = "py311"
+extend-exclude = ["tests/benchmark*.py"]
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.ruff.lint]
+ignore = ["E501"]
+select = ["E", "F", "UP", "B", "SIM", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/test_coverage*.py" = ["E711", "E712", "SIM201", "SIM202"]
+"tests/test_stress*.py" = ["SIM201"]

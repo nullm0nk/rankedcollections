@@ -1,0 +1,16 @@
+# These members are bound per instance by __init__. Stubtest checks the class.
+rankedcollections.rankeddict.RankedDict.bisect_left
+rankedcollections.rankeddict.RankedDict.bisect_right
+rankedcollections.rankeddict.RankedDict.count_range
+rankedcollections.rankeddict.RankedDict.index
+rankedcollections.rankeddict.RankedDict.irange
+rankedcollections.rankeddict.RankedDict.islice
+rankedcollections.rankedset.RankedSet.bisect_left
+rankedcollections.rankedset.RankedSet.bisect_right
+rankedcollections.rankedset.RankedSet.count_range
+rankedcollections.rankedset.RankedSet.index
+rankedcollections.rankedset.RankedSet.irange
+rankedcollections.rankedset.RankedSet.isdisjoint
+rankedcollections.rankedset.RankedSet.islice
+rankedcollections.rankedset.RankedSet.issubset
+rankedcollections.rankedset.RankedSet.issuperset

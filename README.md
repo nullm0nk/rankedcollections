@@ -2,6 +2,15 @@
 
 # Ranked Collections
 
+[![PyPI version](https://img.shields.io/pypi/v/rankedcollections)](https://pypi.org/project/rankedcollections/)
+[![CI status](https://github.com/nullm0nk/rankedcollections/actions/workflows/integration.yml/badge.svg?branch=main)](https://github.com/nullm0nk/rankedcollections/actions/workflows/integration.yml)
+[![Python 3.11 or later](https://img.shields.io/badge/python-3.11%2B-blue)](https://pypi.org/project/rankedcollections/)
+[![Apache-2.0 license](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/nullm0nk/rankedcollections/blob/main/LICENSE)
+
+[![Monthly downloads](https://img.shields.io/pypi/dm/rankedcollections)](https://pypistats.org/packages/rankedcollections)
+[![Weekly downloads](https://img.shields.io/pypi/dw/rankedcollections)](https://pypistats.org/packages/rankedcollections)
+[![Total downloads](https://api.pepy.tech/badge/rankedcollections)](https://pepy.tech/projects/rankedcollections)
+
 **Sorted lists, sets, and mappings with positional access.**
 
 Keep data in order as you update it. Read the lowest score, slice the next jobs
@@ -10,10 +19,10 @@ requires Python 3.11 or later, and has zero runtime dependencies.
 
 ## Quickstart
 
-Install from a checkout of this repository:
+Install from PyPI:
 
 ```sh
-python -m pip install .
+python -m pip install rankedcollections
 ```
 
 A `RankedList` keeps duplicates, makes slices available in sorted order, and
